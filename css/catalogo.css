@@ -978,19 +978,6 @@ html.js .producto.mostrar:nth-child(6n) {
     transform: scale(1.05);
 }
 
-.product-num {
-    position: absolute;
-    top: 0.7rem;
-    left: 0.7rem;
-    background: rgba(17, 24, 39, 0.78);
-    color: var(--blanco);
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    backdrop-filter: blur(3px);
-}
-
 .badge-category {
     display: inline-block;
     background: var(--rosa-humo);

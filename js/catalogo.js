@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var info = document.createElement('div');
             info.className = 'carrito-item-info';
             var titulo = document.createElement('strong');
-            titulo.textContent = item.nombre + ' (Foto ' + item.foto + ')';
+            titulo.textContent = item.nombre;
             var precio = document.createElement('span');
             precio.textContent = 'RD$' + item.precio.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' c/u';
             info.appendChild(titulo);
@@ -257,7 +257,6 @@ document.addEventListener('DOMContentLoaded', function () {
             id: tarjeta.querySelector('.product-img').getAttribute('src'),
             imagen: tarjeta.querySelector('.product-img').getAttribute('src'),
             nombre: tarjeta.querySelector('h3').textContent.trim(),
-            foto: tarjeta.querySelector('.product-num').textContent.replace(/\D/g, ''),
             precio: Number(tarjeta.querySelector('.product-price').textContent.replace(/[^\d.]/g, ''))
         };
 
@@ -305,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var productoEl = document.getElementById('p-producto');
             var precioEl = document.getElementById('p-precio');
             var resumen = carrito.map(function (item) {
-                return item.nombre + ' (foto ' + item.foto + ') x ' + item.cantidad;
+                return item.nombre + ' x ' + item.cantidad;
             }).join('; ');
             if (productoEl) {
                 productoEl.value = resumen;
@@ -320,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.resumenCarritoWhatsApp = function () {
         return carrito.map(function (item) {
-            return '- ' + item.nombre + ' (foto ' + item.foto + '): ' + item.cantidad +
+            return '- ' + item.nombre + ': ' + item.cantidad +
                 ' x RD$' + item.precio.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' = RD$' +
                 (item.cantidad * item.precio).toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         });
